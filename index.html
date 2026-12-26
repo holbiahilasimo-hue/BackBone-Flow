@@ -588,6 +588,8 @@ html.a11y-still *{animation:none!important;transition:none!important;scroll-beha
 /* ===== כתובת דף הנחיתה: לאן מוביל הכפתור של רוז ===== */
 /* ===== כתובת הסקריפט שקולט את הפניות לגיליון (Google Apps Script) ===== */
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzzM1fJIXNSrSDLP4LtdwIGIKbVesMe8dIhKzHYDe8teMG9q3RIdTPFXficpMYeBsAoXQ/exec";
+/* ===== כתובת ה-Webhook של התרחיש "לידים מדף הנחיתה – BackBone Flow" ב-Make (אותו תרחיש של דף הנחיתה) ===== */
+const MAKE_WEBHOOK_URL = "https://hook.eu1.make.com/mvv7abkw9171r1uxo41yr4fopdcqkpo4";
 
 (function(){
 const $=id=>document.getElementById(id);
@@ -717,6 +719,10 @@ function syncBoard(){ step===1?board.start():board.stop(); }
     try{
       const r=await fetch(APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({source:'BackBone Flow – אפליקציה', name, business:name, email, phone, consent:true})});
       const j=await r.json(); if(!j.ok) throw new Error(j.error||'failed');
+      // שליחה ל-Make רק אחרי שהפנייה נשמרה בגיליון, כדי שניסיון חוזר אחרי כישלון לא ייצור פנייה כפולה.
+      // הטופס לא מחכה לתשובה: תקלה ב-Make לא מפריעה למי שמילא.
+      fetch(MAKE_WEBHOOK_URL,{method:'POST',keepalive:true,body:new URLSearchParams({source:'BackBone Flow – אפליקציה', name, business:name, email, phone, consent:'true'})})
+        .catch(err=>console.warn('Make webhook: השליחה נכשלה או שהתשובה חסומה לקריאה (CORS).',err));
       form.hidden=true; cta.hidden=true; $('thanks').hidden=false; $('thanks').focus();
     }catch(err){ $('form-alert').textContent='השליחה לא הצליחה. נסו שוב בעוד רגע.'; $('form-alert').hidden=false; }
     finally{ btn.disabled=false; btn.textContent='שליחה'; }
