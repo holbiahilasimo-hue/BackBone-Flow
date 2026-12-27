@@ -33,6 +33,7 @@ ol li::before{content:counter(s);display:block;font-size:40px;line-height:1.1;fo
 .card img{object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
 .film{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;align-items:center}
 video{display:block;width:100%;height:auto;border-radius:10px;background:#000}
+.card img.whole{object-fit:contain;background:#fff}
 .blank{display:grid;place-content:center;text-align:center;padding:16px;border:2px dashed #8d7b75;border-radius:9px 9px 0 0;color:var(--soft);font-size:16px}
 table{width:100%;border-collapse:collapse}
 th,td{text-align:start;vertical-align:top;padding:14px 12px;border-bottom:1px solid var(--line)}
@@ -87,7 +88,7 @@ tr{border-bottom:1px solid var(--line);padding:12px 0}tbody th,td{border:0;paddi
 <tr><th scope="row">אוטומציה</th><td>Make, Gmail</td><td>Make מסנן ומעביר מידע בין המערכות. Gmail מעביר לעסק את הבקשות להצעת מחיר.</td></tr>
 <tr><th scope="row">נתונים</th><td>Airtable, Google Sheets</td><td>Airtable, בסיס נתונים בצורת טבלאות, שומר לידים, סטטוסים, משימות ותיעוד. Google Sheets רושם את הפניות מטלגרם.</td></tr>
 <tr><th scope="row">תוכן</th><td>Gamma</td><td>מצגת הפרויקט.</td></tr>
-<tr><th scope="row">ניתוח</th><td>בהכנה</td><td>דוח הלידים, עם נתוני הדגמה.</td></tr>
+<tr><th scope="row">ניתוח</th><td>Data Studio, Google Sheets</td><td>Data Studio, כלי הדוחות של Google (נקרא גם Looker Studio), מציג גרפים של לידים לפי סטטוס, מקור ושבוע, עם נתוני הדגמה מגיליון Google Sheets.</td></tr>
 </tbody>
 </table>
 </section>
@@ -106,7 +107,7 @@ tr{border-bottom:1px solid var(--line);padding:12px 0}tbody th,td{border:0;paddi
 <article class="card"><img src="img/make.png" alt="תרשים של חמשת שלבי התרחיש: חיפוש משימות, הבאת פרטי הליד, מסנן, שליחה ב-WhatsApp ורישום התאריך ב-Airtable"><div><h3>תרחיש הודעת מעקב</h3><p>תרשים של חמשת השלבים שהתרחיש מבצע ב-Make בכל הפעלה.</p></div></article>
 <article class="card"><img src="img/airtable.png" alt="תרשים של 13 הסטטוסים ב-Airtable, מליד חדש ועד כפילות"><div><h3>בסיס הלידים</h3><p>כל הלידים במקום אחד, ולכל ליד סטטוס אחד מתוך 13.</p></div></article>
 <article class="card"><img src="img/prompt.png" alt="תחילת ההנחיה לבניית דף נחיתה: תפקיד ומטרה, ופרטי הפרויקט למילוי"><div><h3>הנחיות ל-AI</h3><p>הנחיה כתובה לבניית דף נחיתה ששומר כל פנייה ב-Google Sheets.</p></div></article>
-<article class="card"><div class="blank">הדוח בהכנה</div><div><h3>דוח</h3><p>דוח לידים עם נתוני הדגמה.</p></div></article>
+<article class="card"><img class="whole" src="img/report.png" alt="דוח ניהול לידים עם נתוני הדגמה: גרף לידים לפי סטטוס, גרף לפי מקור וגרף לידים חדשים לפי שבוע"><div><h3>דוח</h3><p>דוח לידים לפי סטטוס, מקור ושבוע. כל המספרים בו הם נתוני הדגמה.</p></div></article>
 </div>
 </section>
 
@@ -133,7 +134,7 @@ tr{border-bottom:1px solid var(--line);padding:12px 0}tbody th,td{border:0;paddi
 <div class="btns">
 <a class="btn" href="https://holbiahilasimo-hue.github.io/">לדף הנחיתה</a>
 <a class="btn" href="https://holbiahilasimo-hue.github.io/BackBone-Flow/">לאפליקציה</a>
-<span class="btn off">הדוח בהכנה</span>
+<span class="btn off">הקישור לדוח בהכנה</span>
 </div>
 <h3>מה הייתי משנה</h3>
 <p>הייתי מתחילה מתהליך אחד קטן, בודקת אותו מתחילתו ועד סופו, ורק אחר כך מוסיפה מסכים וערוצים. הייתי גם קובעת את התזמון ובודקת את החיבורים לפני ההפעלה הראשונה.</p>
