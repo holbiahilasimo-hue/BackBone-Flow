@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BackBone Flow – פורטפוליו</title>
+<meta name="description" content="פרויקט גמר של חולביה הילה שימונה: אוטומציה לניהול לידים לעסקים קטנים.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--brand:#7C3B3F;--ink:#2b2627;--soft:#5a5152;--peach:#F9ECE3;--line:#dccbc2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 Heebo,Arial,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+header,section,footer{padding:clamp(40px,6vw,80px) max(5vw,16px,calc((100vw - 1160px)/2))}
+.tint{background:var(--peach)}
+h1{margin:0 0 clamp(28px,4vw,48px)}
+h1 img{width:min(100%,660px);height:auto}
+.lead{margin:0 0 20px;font-size:clamp(23px,3.2vw,34px);line-height:1.35;font-weight:500;max-width:27em}
+.by{margin:0;font-size:18px}
+h2{margin:0 0 20px;color:var(--brand);font-size:clamp(28px,3.6vw,38px);line-height:1.15;font-weight:700}
+h3{margin:0 0 6px;font-size:20px;line-height:1.35;font-weight:700}
+p{margin:0 0 12px;max-width:66ch}
+section>p{font-size:19px}
+ol,.grid{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:24px}
+ol{grid-template-columns:repeat(4,minmax(0,1fr));counter-reset:s}
+ol li{counter-increment:s;border-top:2px solid var(--ink);padding-top:14px}
+ol li::before{content:counter(s);display:block;font-size:40px;line-height:1.1;font-weight:500;margin-bottom:8px}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.card>div:last-child{padding:18px 20px 12px}
+.card img,.blank{width:100%;aspect-ratio:16/10}
+.card img{object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
+.film{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;align-items:center}
+video{display:block;width:100%;height:auto;border-radius:10px;background:#000}
+.card img.whole{object-fit:contain;background:#fff}
+.blank{display:grid;place-content:center;text-align:center;padding:16px;border:2px dashed #8d7b75;border-radius:9px 9px 0 0;color:var(--soft);font-size:16px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:start;vertical-align:top;padding:14px 12px;border-bottom:1px solid var(--line)}
+thead th{border-bottom:2px solid var(--ink)}
+tbody th{font-weight:700;width:16%}td:nth-child(2){width:32%}
+dl{margin:0}dt{font-weight:700;margin-top:10px}dd{margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 36px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:8px 24px;border-radius:8px;background:var(--brand);color:#fff;font-weight:500;text-decoration:none}
+.btn:hover{text-decoration:underline}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.off{background:none;color:var(--soft);border:2px dashed #8d7b75}
+.map{margin-top:48px}.map tbody th{width:auto}.map td:nth-child(2){width:auto}.map .end{margin:20px 0 0}
+@media(max-width:900px){.film{grid-template-columns:minmax(0,1fr);gap:16px}ol,.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){ol,.grid{grid-template-columns:minmax(0,1fr)}
+thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+table,tbody,tr,tbody th,td{display:block;width:auto!important}
+tr{border-bottom:1px solid var(--line);padding:12px 0}tbody th,td{border:0;padding:2px 0}tbody th{font-size:19px}td:nth-child(2){font-weight:500}
+.map td{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:3px 0}.map td:nth-child(2){font-weight:400}.map td::before{content:attr(data-l);font-weight:500}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1><img src="img/logo.png" width="2094" height="558" alt="BackBone Flow – The Engine Behind Every Lead"></h1>
+<p class="lead">אוטומציה שעוזרת לעסקים קטנים לרכז את הלידים, כלומר הפניות מלקוחות פוטנציאליים, לשלוח הודעת מעקב ולדעת מה מצבו של כל ליד.</p>
+<p class="by">חולביה הילה שימונה, פרויקט גמר בקורס מיישמי AI ואוטומציה</p>
+</header>
+
+<section class="tint">
+<h2>הבעיה</h2>
+<p>עסק לעיצוב אירועים מקבל כמות לידים גדולה, והטיפול בהם ידני. כל ליד נשמר בנייד, במערכת ניהול הלקוחות ולפעמים גם בקובץ. הודעת הפתיחה והקישור לקטלוג נשלחים ידנית, וכך נעשה גם המעקב אחרי מי שענה.</p>
+<p>הטיפול בליד אחד לוקח 15–20 דקות. התוצאה היא עיכובים, כפילויות וקושי לדעת אילו לידים רלוונטיים.</p>
+</section>
+
+<section>
+<h2>הפתרון</h2>
+<p>מערכת אחת שמרכזת את הלידים, שולחת הודעת מעקב רק למי שעוד לא קיבל אותה, ורושמת מתי נשלחה.</p>
+<ol>
+<li><h3>קליטת הלידים</h3><p>מנהלת הלידים מעלה את רשימת הלידים מקובץ, והפרטים של כל ליד נשמרים ב-Airtable.</p></li>
+<li><h3>הודעת מעקב</h3><p>מנהלת הלידים מפעילה את השליחה. המערכת שולחת הודעת WhatsApp בנוסח מאושר ורושמת את התאריך.</p></li>
+<li><h3>קטלוג ובקשת הצעה</h3><p>הלקוח בוחר פריטים באתר הקטלוג, והבקשה להצעת מחיר עוברת למייל של העסק.</p></li>
+<li><h3>סינון ומעקב</h3><p>מנהלת הלידים מחליטה אם הליד רלוונטי ומעדכנת את הסטטוס שלו.</p></li>
+</ol>
+</section>
+
+<section class="tint">
+<h2>הארכיטקטורה</h2>
+<table>
+<thead><tr><th scope="col">שכבה</th><th scope="col">כלים</th><th scope="col">מה הם עושים</th></tr></thead>
+<tbody>
+<tr><th scope="row">ממשק</th><td>Lovable, GitHub Pages</td><td>אתר הקטלוג נבנה ב-Lovable. דף הנחיתה והאפליקציה נמצאים ב-GitHub Pages, שירות לאחסון דפי אינטרנט.</td></tr>
+<tr><th scope="row">שיחה</th><td>WhatsApp Business Cloud, Botpress, Telegram, Gemini</td><td>WhatsApp שולח הודעות בנוסח מאושר. Botpress מפעיל את העוזרת הדיגיטלית בדף הנחיתה. מענה בטלגרם בעזרת Gemini, מודל שפה של Google, הוא רכיב אופציונלי.</td></tr>
+<tr><th scope="row">אוטומציה</th><td>Make, Gmail</td><td>Make מסנן ומעביר מידע בין המערכות. Gmail מעביר לעסק את הבקשות להצעת מחיר.</td></tr>
+<tr><th scope="row">נתונים</th><td>Airtable, Google Sheets</td><td>Airtable, בסיס נתונים בצורת טבלאות, שומר לידים, סטטוסים, משימות ותיעוד. Google Sheets רושם את הפניות מטלגרם.</td></tr>
+<tr><th scope="row">תוכן</th><td>ChatGPT, Canva, Leonardo, Gamma</td><td>ChatGPT,&nbsp;Canva ו-Leonardo שימשו ליצירת הסרטון והאיורים. Gamma שימש למצגת הפרויקט.</td></tr>
+<tr><th scope="row">ניתוח</th><td>Data Studio, Google Sheets</td><td>Data Studio, כלי הדוחות של Google (נקרא גם Looker Studio), ישמש להצגת דוח הלידים. הדוח בהכנה.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>מה בניתי</h2>
+<article class="film">
+<video controls playsinline preload="metadata" poster="img/video.jpg" width="1920" height="1080" aria-label="סרטון התדמית של BackBone Flow, 40 שניות"><source src="img/backbone-flow.mp4" type="video/mp4">הדפדפן לא מציג סרטונים. <a href="img/backbone-flow.mp4">לצפייה בסרטון</a></video>
+<div><h3>סרטון תדמית</h3><p>הסרטון מציג את החזון המלא, מעומס הפניות ועד למסלול מסודר. חלק מהחיבורים שמופיעים בו עוד לא נבנו.</p></div>
+</article>
+<div class="grid">
+<article class="card"><img src="img/spec.jpg" alt="העמוד הראשון של מפרט האפיון: לוגו BackBone Flow, שם המסמך, המערכות המעורבות ותוכן עניינים של 15 סעיפים"><div><h3>מסמך אפיון</h3><p>15 סעיפים, מהגדרת הבעיה ועד בדיקות קבלה וניטור.</p></div></article>
+<article class="card"><img src="img/landing.jpg" alt="דף הנחיתה: הכותרת מכל ליד, לקוח מאושר, ולצידה טופס ריק עם שם, אימייל, שם העסק, טלפון ותיבת הסכמה"><div><h3>דף נחיתה</h3><p>הדף מציג את הפתרון, ואפשר להשאיר בו פרטים לתיאום שיחת אפיון.</p></div></article>
+<article class="card"><img src="img/app.jpg" alt="מסך לוח הבקרה באפליקציה: חמישה שלבים של טיפול בליד, לוח שנה והכיתוב מצב הדגמה, נתונים לדוגמה בלבד"><div><h3>אפליקציית הדגמה</h3><p>האפליקציה מדגימה את מסלול הליד ואת לוח הבקרה, עם נתונים לדוגמה בלבד.</p></div></article>
+<article class="card"><img src="img/catalog.jpg" alt="אתר הקטלוג של Adeline's: קטגוריות בצד ימין ושלוש חופות עם תמונה, שם, מחיר וכפתור הוספה לעגלה"><div><h3>אתר קטלוג</h3><p>האתר של Adeline's, שבו הלקוח בוחר עיצובים ומבקש הצעת מחיר.</p></div></article>
+<article class="card"><img src="img/make.png" alt="תרשים של חמשת שלבי התרחיש: חיפוש משימות, הבאת פרטי הליד, מסנן, שליחה ב-WhatsApp ורישום התאריך ב-Airtable"><div><h3>תרחיש הודעת מעקב</h3><p>תרשים של חמשת השלבים שהתרחיש מבצע ב-Make בכל הפעלה.</p></div></article>
+<article class="card"><img src="img/make-leads.png" alt="צילום מסך מ-Make: פנייה מדף הנחיתה, חיפוש ב-Google Sheets, נתב, ואחריו רישום פנייה חדשה בגיליון ושליחת מייל, או מייל בלבד אם הפנייה כבר רשומה"><div><h3>תרחיש הלידים</h3><p>תרחיש ב-Make שנבנה לקליטת פניות מדף הנחיתה. כרגע הוא כבוי. הצילום מ-25.11.2026.</p></div></article>
+<article class="card"><img src="img/airtable.png" alt="לוח השלבים ב-Airtable: עמודות של ליד חדש, לא רלוונטי, סגור והודעה נשלחה, ובכל עמודה כרטיסים שהשמות והתאריכים בהם מוסתרים"><div><h3>בסיס הלידים</h3><p>לוח ב-Airtable שמחלק את הלידים לפי סטטוס, אחד מתוך 13. שמות ותאריכים הוסתרו.</p></div></article>
+<article class="card"><img src="img/prompt.png" alt="תחילת ההנחיה לבניית דף נחיתה: תפקיד ומטרה, ופרטי הפרויקט למילוי"><div><h3>הנחיות ל-AI</h3><p>הנחיה כתובה לבניית דף נחיתה ששומר כל פנייה ב-Google Sheets.</p></div></article>
+<article class="card"><div class="blank">הדוח בהכנה</div><div><h3>דוח</h3><p>דוח לידים לפי נתונים אמיתיים, באחוזים בלבד.</p></div></article>
+</div>
+</section>
+
+<section class="tint">
+<h2>תקלות שלמדתי מהן</h2>
+<div class="grid">
+<article><h3>התרחיש רץ יותר מדי</h3><dl><dt>מה קרה</dt><dd>תרחיש המעקב הוגדר לרוץ כל 15 דקות, ורץ כ-40 פעמים בבוקר אחד. כיביתי אותו, והיום הוא מופעל ידנית.</dd><dt>מה למדתי</dt><dd>לפני שמפעילים תרחיש, קובעים כל כמה זמן צריך לשלוח מעקב, ומגדירים את התזמון בהתאם.</dd></dl></article>
+<article><h3>תו נסתר עצר את החיפוש</h3><dl><dt>מה קרה</dt><dd>חיפוש המשימות ב-Make נכשל במשך כמה ימים, כי בתחילת שם השדה ב-Airtable היה תו שלא רואים.</dd><dt>מה למדתי</dt><dd>לבחור את השדה מהרשימה או להעתיק את שמו מ-Airtable, ולא להקליד אותו ידנית.</dd></dl></article>
+<article><h3>העוזרת הדיגיטלית לא ענתה</h3><dl><dt>מה קרה</dt><dd>הצ'אט בדף הנחיתה החזיר שגיאה, כי ערוץ הצ'אט היה כבוי ב-Botpress. הפעלת הערוץ פתרה את התקלה, בלי שינוי בקוד.</dd><dt>מה למדתי</dt><dd>לבדוק קודם שהשירות החיצוני פעיל, ורק אחר כך לחפש תקלה בקוד.</dd></dl></article>
+</div>
+</section>
+
+<section>
+<h2>אחריות</h2>
+<div class="grid">
+<article class="card"><div><h3>נגישות</h3><p>בדף הנחיתה ובאפליקציה יש תפריט נגישות והצהרת נגישות.</p></div></article>
+<article class="card"><div><h3>פרטיות</h3><p>בטפסים של דף הנחיתה והאפליקציה יש תיבת הסכמה. האפליקציה מציגה נתונים לדוגמה, ואין בדף הזה פרטים של לקוחות.</p></div></article>
+<article class="card"><div><h3>שקיפות</h3><p>בצ'אט בדף הנחיתה מוצג שהשיחה היא עם סוכן AI. ההחלטה אם ליד רלוונטי נשארת בידי אדם.</p></div></article>
+</div>
+<div class="map"><h3>איך ממפים מידע אישי</h3><p>חמש שאלות על כל פרט שנאסף, עם דוגמה אחת מבוט הטלגרם של BackBone Flow.</p><table><thead><tr><th scope="col">העמודה</th><th scope="col">מה כותבים בה</th><th scope="col">דוגמה מהפרויקט שלי</th></tr></thead><tbody><tr><th scope="row">השדה</th><td data-l="מה כותבים בה"><div>שם השדה בפתרון</div></td><td data-l="דוגמה מהפרויקט שלי"><div>מזהה צ'אט, המספר שמזהה את השיחה בטלגרם</div></td></tr><tr><th scope="row">המקור</th><td data-l="מה כותבים בה"><div>מאיפה הוא מגיע</div></td><td data-l="דוגמה מהפרויקט שלי"><div>הודעה בבוט הטלגרם</div></td></tr><tr><th scope="row">המקום</th><td data-l="מה כותבים בה"><div>איפה הוא יושב</div></td><td data-l="דוגמה מהפרויקט שלי"><div>Google Sheets והיסטוריית ההרצות ב-Make. בתקלה, גם מייל ב-Gmail</div></td></tr><tr><th scope="row">הגישה</th><td data-l="מה כותבים בה"><div>מי יכול לראות</div></td><td data-l="דוגמה מהפרויקט שלי"><div>אני בלבד, דרך החשבון שלי</div></td></tr><tr><th scope="row">המחיקה</th><td data-l="מה כותבים בה"><div>איך מוחקים</div></td><td data-l="דוגמה מהפרויקט שלי"><div>שורת הגיליון והמייל נמחקים ידנית. היסטוריית ההרצות ב-Make נשמרת 30 יום</div></td></tr></tbody></table></div>
+<div class="map"><h3>המידע האישי בבוט הטלגרם</h3><p>הטבלה ממפה את המבנה, ולא את התוכן. אין בה פרטים של אנשים.</p><table><thead><tr><th scope="col">המידע</th><th scope="col">המקור</th><th scope="col">המקום</th><th scope="col">הגישה</th><th scope="col">המחיקה</th></tr></thead><tbody><tr><th scope="row">שם הפרופיל</th><td data-l="המקור"><div>פרופיל הטלגרם של הפונה</div></td><td data-l="המקום"><div>Google Sheets, רק בפנייה לנציג. היסטוריית ההרצות ב-Make, בכל הודעה. בתקלה, גם מייל ב-Gmail</div></td><td data-l="הגישה"><div>אני בלבד, דרך החשבון שלי</div></td><td data-l="המחיקה"><div>שורת הגיליון והמייל נמחקים ידנית. היסטוריית ההרצות ב-Make נשמרת 30 יום</div></td></tr><tr><th scope="row">שם משתמש, אם קיים</th><td data-l="המקור"><div>פרופיל הטלגרם של הפונה</div></td><td data-l="המקום"><div>Google Sheets והיסטוריית ההרצות ב-Make</div></td><td data-l="הגישה"><div>אני בלבד, דרך החשבון שלי</div></td><td data-l="המחיקה"><div>שורת הגיליון נמחקת ידנית. היסטוריית ההרצות ב-Make נשמרת 30 יום</div></td></tr><tr><th scope="row">מזהה צ'אט</th><td data-l="המקור"><div>נוצר אוטומטית בטלגרם</div></td><td data-l="המקום"><div>Google Sheets והיסטוריית ההרצות ב-Make. בתקלה, גם מייל ב-Gmail</div></td><td data-l="הגישה"><div>אני בלבד, דרך החשבון שלי</div></td><td data-l="המחיקה"><div>שורת הגיליון והמייל נמחקים ידנית. היסטוריית ההרצות ב-Make נשמרת 30 יום</div></td></tr><tr><th scope="row">שם מלא וטלפון</th><td data-l="המקור"><div>הפונה כותב אותם בהודעה</div></td><td data-l="המקום"><div>בתוך תוכן ההודעה. בפנייה לנציג, הטלפון מועתק גם לעמודה נפרדת ב-Google Sheets. בתקלה, גם מייל ב-Gmail</div></td><td data-l="הגישה"><div>אני, דרך החשבון שלי, והפונה בשיחה בטלגרם</div></td><td data-l="המחיקה"><div>יחד עם תוכן ההודעה</div></td></tr><tr><th scope="row">תוכן ההודעה</th><td data-l="המקור"><div>הפונה כותב לבוט</div></td><td data-l="המקום"><div>Google Sheets, רק בפנייה לנציג. בכל הודעה: השיחה בטלגרם, היסטוריית ההרצות ב-Make ושליחה ל-Gemini לצורך המענה. בתקלה, גם מייל ב-Gmail</div></td><td data-l="הגישה"><div>אני, דרך החשבון שלי, והפונה בשיחה בטלגרם</div></td><td data-l="המחיקה"><div>שורת הגיליון והמייל נמחקים ידנית. היסטוריית ההרצות ב-Make נשמרת 30 יום. המחיקה בטלגרם וב-Gemini עוד לא נבדקה</div></td></tr><tr><th scope="row">תאריך ושעה</th><td data-l="המקור"><div>נוצרים אוטומטית</div></td><td data-l="המקום"><div>Google Sheets והיסטוריית ההרצות ב-Make</div></td><td data-l="הגישה"><div>אני בלבד, דרך החשבון שלי</div></td><td data-l="המחיקה"><div>שורת הגיליון נמחקת ידנית. היסטוריית ההרצות ב-Make נשמרת 30 יום</div></td></tr><tr><th scope="row">סטטוס טיפול והערות</th><td data-l="המקור"><div>נכתבים ידנית בזמן הטיפול</div></td><td data-l="המקום"><div>Google Sheets</div></td><td data-l="הגישה"><div>אני בלבד, דרך החשבון שלי</div></td><td data-l="המחיקה"><div>נמחקים עם השורה בגיליון</div></td></tr></tbody></table><p class="end">כששואלים את הבוט שאלה רגילה, טקסט השאלה לא נשמר בגיליון. מזהה הצ'אט נשמר גם אז, והוא עדיין מצביע על אדם.</p></div>
+</section>
+
+<section class="tint">
+<h2>קישורים ומה הייתי משנה</h2>
+<div class="btns">
+<a class="btn" href="https://holbiahilasimo-hue.github.io/">לדף הנחיתה</a>
+<a class="btn" href="https://holbiahilasimo-hue.github.io/BackBone-Flow/">לאפליקציה</a>
+<span class="btn off">הקישור לדוח בהכנה</span>
+</div>
+<h3>מה הייתי משנה</h3>
+<p>הייתי מתחילה מתהליך אחד קטן, בודקת אותו מתחילתו ועד סופו, ורק אחר כך מוסיפה מסכים וערוצים. הייתי גם קובעת את התזמון ובודקת את החיבורים לפני ההפעלה הראשונה.</p>
+</section>
+</main>
+</body>
+</html>
