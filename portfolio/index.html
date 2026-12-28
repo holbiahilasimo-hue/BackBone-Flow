@@ -45,11 +45,13 @@ dl{margin:0}dt{font-weight:700;margin-top:10px}dd{margin:0}
 .btn:hover{text-decoration:underline}
 .btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .off{background:none;color:var(--soft);border:2px dashed #8d7b75}
+.map{margin-top:48px}.map tbody th{width:auto}.map td:nth-child(2){width:auto}.map .end{margin:20px 0 0}
 @media(max-width:900px){.film{grid-template-columns:minmax(0,1fr);gap:16px}ol,.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){ol,.grid{grid-template-columns:minmax(0,1fr)}
 thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 table,tbody,tr,tbody th,td{display:block;width:auto!important}
-tr{border-bottom:1px solid var(--line);padding:12px 0}tbody th,td{border:0;padding:2px 0}tbody th{font-size:19px}td:nth-child(2){font-weight:500}}
+tr{border-bottom:1px solid var(--line);padding:12px 0}tbody th,td{border:0;padding:2px 0}tbody th{font-size:19px}td:nth-child(2){font-weight:500}
+.map td{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:3px 0}.map td:nth-child(2){font-weight:400}.map td::before{content:attr(data-l);font-weight:500}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -71,7 +73,7 @@ tr{border-bottom:1px solid var(--line);padding:12px 0}tbody th,td{border:0;paddi
 <h2>הפתרון</h2>
 <p>מערכת אחת שמרכזת את הלידים, שולחת הודעת מעקב רק למי שעוד לא קיבל אותה, ורושמת מתי נשלחה.</p>
 <ol>
-<li><h3>שמירת הליד</h3><p>מנהלת הלידים שומרת את פרטי הליד ב-Airtable.</p></li>
+<li><h3>קליטת הלידים</h3><p>מנהלת הלידים מעלה את רשימת הלידים מקובץ, והפרטים של כל ליד נשמרים ב-Airtable.</p></li>
 <li><h3>הודעת מעקב</h3><p>מנהלת הלידים מפעילה את השליחה. המערכת שולחת הודעת WhatsApp בנוסח מאושר ורושמת את התאריך.</p></li>
 <li><h3>קטלוג ובקשת הצעה</h3><p>הלקוח בוחר פריטים באתר הקטלוג, והבקשה להצעת מחיר עוברת למייל של העסק.</p></li>
 <li><h3>סינון ומעקב</h3><p>מנהלת הלידים מחליטה אם הליד רלוונטי ומעדכנת את הסטטוס שלו.</p></li>
@@ -88,7 +90,7 @@ tr{border-bottom:1px solid var(--line);padding:12px 0}tbody th,td{border:0;paddi
 <tr><th scope="row">אוטומציה</th><td>Make, Gmail</td><td>Make מסנן ומעביר מידע בין המערכות. Gmail מעביר לעסק את הבקשות להצעת מחיר.</td></tr>
 <tr><th scope="row">נתונים</th><td>Airtable, Google Sheets</td><td>Airtable, בסיס נתונים בצורת טבלאות, שומר לידים, סטטוסים, משימות ותיעוד. Google Sheets רושם את הפניות מטלגרם.</td></tr>
 <tr><th scope="row">תוכן</th><td>ChatGPT, Canva, Leonardo, Gamma</td><td>ChatGPT,&nbsp;Canva ו-Leonardo שימשו ליצירת הסרטון והאיורים. Gamma שימש למצגת הפרויקט.</td></tr>
-<tr><th scope="row">ניתוח</th><td>Data Studio, Google Sheets</td><td>Data Studio, כלי הדוחות של Google (נקרא גם Looker Studio), מציג גרפים של לידים לפי סטטוס, מקור ושבוע, עם נתוני הדגמה מגיליון Google Sheets.</td></tr>
+<tr><th scope="row">ניתוח</th><td>Data Studio, Google Sheets</td><td>Data Studio, כלי הדוחות של Google (נקרא גם Looker Studio), ישמש להצגת דוח הלידים. הדוח בהכנה.</td></tr>
 </tbody>
 </table>
 </section>
@@ -105,9 +107,10 @@ tr{border-bottom:1px solid var(--line);padding:12px 0}tbody th,td{border:0;paddi
 <article class="card"><img src="img/app.jpg" alt="מסך לוח הבקרה באפליקציה: חמישה שלבים של טיפול בליד, לוח שנה והכיתוב מצב הדגמה, נתונים לדוגמה בלבד"><div><h3>אפליקציית הדגמה</h3><p>האפליקציה מדגימה את מסלול הליד ואת לוח הבקרה, עם נתונים לדוגמה בלבד.</p></div></article>
 <article class="card"><img src="img/catalog.jpg" alt="אתר הקטלוג של Adeline's: קטגוריות בצד ימין ושלוש חופות עם תמונה, שם, מחיר וכפתור הוספה לעגלה"><div><h3>אתר קטלוג</h3><p>האתר של Adeline's, שבו הלקוח בוחר עיצובים ומבקש הצעת מחיר.</p></div></article>
 <article class="card"><img src="img/make.png" alt="תרשים של חמשת שלבי התרחיש: חיפוש משימות, הבאת פרטי הליד, מסנן, שליחה ב-WhatsApp ורישום התאריך ב-Airtable"><div><h3>תרחיש הודעת מעקב</h3><p>תרשים של חמשת השלבים שהתרחיש מבצע ב-Make בכל הפעלה.</p></div></article>
+<article class="card"><img src="img/make-leads.png" alt="צילום מסך מ-Make: פנייה מדף הנחיתה, חיפוש ב-Google Sheets, נתב, ואחריו רישום פנייה חדשה בגיליון ושליחת מייל, או מייל בלבד אם הפנייה כבר רשומה"><div><h3>תרחיש הלידים</h3><p>תרחיש ב-Make שנבנה לקליטת פניות מדף הנחיתה. כרגע הוא כבוי. הצילום מ-25.11.2026.</p></div></article>
 <article class="card"><img src="img/airtable.png" alt="לוח השלבים ב-Airtable: עמודות של ליד חדש, לא רלוונטי, סגור והודעה נשלחה, ובכל עמודה כרטיסים שהשמות והתאריכים בהם מוסתרים"><div><h3>בסיס הלידים</h3><p>לוח ב-Airtable שמחלק את הלידים לפי סטטוס, אחד מתוך 13. שמות ותאריכים הוסתרו.</p></div></article>
 <article class="card"><img src="img/prompt.png" alt="תחילת ההנחיה לבניית דף נחיתה: תפקיד ומטרה, ופרטי הפרויקט למילוי"><div><h3>הנחיות ל-AI</h3><p>הנחיה כתובה לבניית דף נחיתה ששומר כל פנייה ב-Google Sheets.</p></div></article>
-<article class="card"><img class="whole" src="img/report.png" alt="דוח ניהול לידים עם נתוני הדגמה: גרף לידים לפי סטטוס, גרף לפי מקור וגרף לידים חדשים לפי שבוע"><div><h3>דוח</h3><p>דוח לידים לפי סטטוס, מקור ושבוע. כל המספרים בו הם נתוני הדגמה.</p></div></article>
+<article class="card"><div class="blank">הדוח בהכנה</div><div><h3>דוח</h3><p>דוח לידים לפי נתונים אמיתיים, באחוזים בלבד.</p></div></article>
 </div>
 </section>
 
@@ -127,6 +130,8 @@ tr{border-bottom:1px solid var(--line);padding:12px 0}tbody th,td{border:0;paddi
 <article class="card"><div><h3>פרטיות</h3><p>בטפסים של דף הנחיתה והאפליקציה יש תיבת הסכמה. האפליקציה מציגה נתונים לדוגמה, ואין בדף הזה פרטים של לקוחות.</p></div></article>
 <article class="card"><div><h3>שקיפות</h3><p>בצ'אט בדף הנחיתה מוצג שהשיחה היא עם סוכן AI. ההחלטה אם ליד רלוונטי נשארת בידי אדם.</p></div></article>
 </div>
+<div class="map"><h3>איך ממפים מידע אישי</h3><p>חמש שאלות על כל פרט שנאסף, עם דוגמה אחת מבוט הטלגרם של BackBone Flow.</p><table><thead><tr><th scope="col">העמודה</th><th scope="col">מה כותבים בה</th><th scope="col">דוגמה מהפרויקט שלי</th></tr></thead><tbody><tr><th scope="row">השדה</th><td data-l="מה כותבים בה"><div>שם השדה בפתרון</div></td><td data-l="דוגמה מהפרויקט שלי"><div>מזהה צ'אט, המספר שמזהה את השיחה בטלגרם</div></td></tr><tr><th scope="row">המקור</th><td data-l="מה כותבים בה"><div>מאיפה הוא מגיע</div></td><td data-l="דוגמה מהפרויקט שלי"><div>הודעה בבוט הטלגרם</div></td></tr><tr><th scope="row">המקום</th><td data-l="מה כותבים בה"><div>איפה הוא יושב</div></td><td data-l="דוגמה מהפרויקט שלי"><div>Google Sheets והיסטוריית ההרצות ב-Make. בתקלה, גם מייל ב-Gmail</div></td></tr><tr><th scope="row">הגישה</th><td data-l="מה כותבים בה"><div>מי יכול לראות</div></td><td data-l="דוגמה מהפרויקט שלי"><div>אני בלבד, דרך החשבון שלי</div></td></tr><tr><th scope="row">המחיקה</th><td data-l="מה כותבים בה"><div>איך מוחקים</div></td><td data-l="דוגמה מהפרויקט שלי"><div>שורת הגיליון והמייל נמחקים ידנית. היסטוריית ההרצות ב-Make נשמרת 30 יום</div></td></tr></tbody></table></div>
+<div class="map"><h3>המידע האישי בבוט הטלגרם</h3><p>הטבלה ממפה את המבנה, ולא את התוכן. אין בה פרטים של אנשים.</p><table><thead><tr><th scope="col">המידע</th><th scope="col">המקור</th><th scope="col">המקום</th><th scope="col">הגישה</th><th scope="col">המחיקה</th></tr></thead><tbody><tr><th scope="row">שם הפרופיל</th><td data-l="המקור"><div>פרופיל הטלגרם של הפונה</div></td><td data-l="המקום"><div>Google Sheets, רק בפנייה לנציג. היסטוריית ההרצות ב-Make, בכל הודעה. בתקלה, גם מייל ב-Gmail</div></td><td data-l="הגישה"><div>אני בלבד, דרך החשבון שלי</div></td><td data-l="המחיקה"><div>שורת הגיליון והמייל נמחקים ידנית. היסטוריית ההרצות ב-Make נשמרת 30 יום</div></td></tr><tr><th scope="row">שם משתמש, אם קיים</th><td data-l="המקור"><div>פרופיל הטלגרם של הפונה</div></td><td data-l="המקום"><div>Google Sheets והיסטוריית ההרצות ב-Make</div></td><td data-l="הגישה"><div>אני בלבד, דרך החשבון שלי</div></td><td data-l="המחיקה"><div>שורת הגיליון נמחקת ידנית. היסטוריית ההרצות ב-Make נשמרת 30 יום</div></td></tr><tr><th scope="row">מזהה צ'אט</th><td data-l="המקור"><div>נוצר אוטומטית בטלגרם</div></td><td data-l="המקום"><div>Google Sheets והיסטוריית ההרצות ב-Make. בתקלה, גם מייל ב-Gmail</div></td><td data-l="הגישה"><div>אני בלבד, דרך החשבון שלי</div></td><td data-l="המחיקה"><div>שורת הגיליון והמייל נמחקים ידנית. היסטוריית ההרצות ב-Make נשמרת 30 יום</div></td></tr><tr><th scope="row">שם מלא וטלפון</th><td data-l="המקור"><div>הפונה כותב אותם בהודעה</div></td><td data-l="המקום"><div>בתוך תוכן ההודעה. בפנייה לנציג, הטלפון מועתק גם לעמודה נפרדת ב-Google Sheets. בתקלה, גם מייל ב-Gmail</div></td><td data-l="הגישה"><div>אני, דרך החשבון שלי, והפונה בשיחה בטלגרם</div></td><td data-l="המחיקה"><div>יחד עם תוכן ההודעה</div></td></tr><tr><th scope="row">תוכן ההודעה</th><td data-l="המקור"><div>הפונה כותב לבוט</div></td><td data-l="המקום"><div>Google Sheets, רק בפנייה לנציג. בכל הודעה: השיחה בטלגרם, היסטוריית ההרצות ב-Make ושליחה ל-Gemini לצורך המענה. בתקלה, גם מייל ב-Gmail</div></td><td data-l="הגישה"><div>אני, דרך החשבון שלי, והפונה בשיחה בטלגרם</div></td><td data-l="המחיקה"><div>שורת הגיליון והמייל נמחקים ידנית. היסטוריית ההרצות ב-Make נשמרת 30 יום. המחיקה בטלגרם וב-Gemini עוד לא נבדקה</div></td></tr><tr><th scope="row">תאריך ושעה</th><td data-l="המקור"><div>נוצרים אוטומטית</div></td><td data-l="המקום"><div>Google Sheets והיסטוריית ההרצות ב-Make</div></td><td data-l="הגישה"><div>אני בלבד, דרך החשבון שלי</div></td><td data-l="המחיקה"><div>שורת הגיליון נמחקת ידנית. היסטוריית ההרצות ב-Make נשמרת 30 יום</div></td></tr><tr><th scope="row">סטטוס טיפול והערות</th><td data-l="המקור"><div>נכתבים ידנית בזמן הטיפול</div></td><td data-l="המקום"><div>Google Sheets</div></td><td data-l="הגישה"><div>אני בלבד, דרך החשבון שלי</div></td><td data-l="המחיקה"><div>נמחקים עם השורה בגיליון</div></td></tr></tbody></table><p class="end">כששואלים את הבוט שאלה רגילה, טקסט השאלה לא נשמר בגיליון. מזהה הצ'אט נשמר גם אז, והוא עדיין מצביע על אדם.</p></div>
 </section>
 
 <section class="tint">
